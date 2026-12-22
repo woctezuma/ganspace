@@ -29,6 +29,7 @@ models = [
     ('BigGAN-512', 'husky'),
     ('StyleGAN', 'ffhq'),
     ('StyleGAN2', 'ffhq'),
+    ('StyleGAN2', 'steam'),
 ]
 
 for model_name, classname in models:

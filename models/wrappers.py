@@ -618,7 +618,7 @@ class BigGAN(BaseModel):
         if layer_name in ['embeddings', 'generator.gen_z']:
             n_layers = 0
         elif 'generator.layers' in layer_name:
-            layer_base = re.match('^generator\.layers\.[0-9]+', layer_name)[0]
+            layer_base = re.match(r'^generator\.layers\.[0-9]+', layer_name)[0]
             n_layers = int(layer_base.split('.')[-1]) + 1
         else:
             n_layers = len(self.model.config.layers)

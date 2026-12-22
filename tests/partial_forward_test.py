@@ -57,7 +57,7 @@ configs = []
 # StyleGAN2
 models = ['StyleGAN2']
 layers = ['convs.0',]
-classes = ['cat', 'ffhq']
+classes = ['cat', 'ffhq', 'steam']
 configs.append(itertools.product(models, layers, classes))
 
 # StyleGAN
