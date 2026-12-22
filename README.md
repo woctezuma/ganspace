@@ -37,6 +37,17 @@ python interactive.py --model=StyleGAN2 --class=car --layer=style -n=1_000_000 -
 python interactive.py --model=StyleGAN2 --class=ffhq --layer=style --use_w --inputs=out/directions
 ```
 
+**Custom StyleGAN2 checkpoint (steam)**
+This fork adds a custom `steam` checkpoint (256x256, config-e, i.e. `channel_multiplier=1` instead of config-f). It is downloaded automatically on first use to `checkpoints/stylegan2/stylegan2_steam_256.pt` (override the checkpoint directory with the `GANCONTROL_CHECKPOINT_DIR` environment variable).
+```
+# Explore the steam checkpoint interactively
+python interactive.py --model=StyleGAN2 --class=steam --layer=style -n=100_000 -b=10_000
+
+# Visualize steam principal components without the interactive viewer (saved to ./out)
+python visualize.py --model=StyleGAN2 --class=steam --layer=style -n=100_000 -b=8 --batch
+```
+Add `--use_w` to either command to work in W space instead of Z space.
+
 **Visualize principal components**
 ```
 # Visualize StyleGAN2 ffhq W principal components
@@ -87,7 +98,7 @@ It is possible to import trained StyleGAN and StyleGAN2 weights from TensorFlow 
 ### StyleGAN2
 1. Follow the instructions in [models/stylegan2/stylegan2-pytorch/README.md](https://github.com/harskish/stylegan2-pytorch/blob/master/README.md#convert-weight-from-official-checkpoints). Make sure to use the fork in this specific folder when converting the weights for compatibility reasons.
 2. Save the converted checkpoint as `checkpoints/stylegan2/<dataset>_<resolution>.pt`.
-3. Modify methods `__init__()`, `download_checkpoint()` in `models/wrappers.py` under class StyleGAN2.
+3. Modify methods `__init__()`, `download_checkpoint()` in `models/wrappers.py` under class StyleGAN2. If your checkpoint uses config-e (`channel_multiplier=1`) instead of the default config-f, also select it in `load_model()` — see the `steam` entry for an example.
 
 ## Acknowledgements
 We would like to thank:
